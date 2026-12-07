@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مؤشر الساحل الآمن | Safe Coast Index</title>
+    
+    <!-- خط Tajawal العربي الحديث والواضح -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+    
+    <!-- مكتبة أيقونات Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Tajawal', 'sans-serif'],
+                    },
+                    colors: {
+                        coast: {
+                            50: '#f0f9ff',
+                            100: '#e0f2fe',
+                            200: '#bae6fd',
+                            500: '#0ea5e9',
+                            600: '#0284c7',
+                            700: '#0369a1',
+                            800: '#075985',
+                            900: '#0c4a6e',
+                        },
+                        tealhealth: {
+                            50: '#f0fdfa',
+                            100: '#ccfbf1',
+                            500: '#14b8a6',
+                            600: '#0d9488',
+                            700: '#0f766e',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* تنسيقات مخصصة لأشرطة التمرير والحركات الناعمة */
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background-color: #f8fafc;
+            scroll-behavior: smooth;
+        }
+
+        /* تخصيص شريط التمرير Range Slider */
+        input[type="range"] {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 100%;
+            height: 10px;
+            border-radius: 999px;
+            outline: none;
+            transition: background 0.3s;
+        }
+
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: #ffffff;
+            border: 3px solid #0284c7;
+            cursor: pointer;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+            transition: transform 0.15s ease, border-color 0.3s ease;
+        }
+
+        input[type="range"]::-webkit-slider-thumb:hover {
+            transform: scale(1.15);
+        }
+
+        input[type="range"].humidity-slider::-webkit-slider-thumb {
+            border-color: #0d9488;
+        }
+
+        /* موجات خلفية الهيدر */
+        .wave-bg {
+            background: linear-gradient(135deg, #0369a1 0%, #0284c7 50%, #0d9488 100%);
+        }
+
+        /* تأثيرات الانتقال بين التبويبات */
+        .tab-content {
+            animation: fadeIn 0.4s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* نبض خفيف للمؤشر الخطر */
+        @keyframes pulseDanger {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.4); }
+            50% { box-shadow: 0 0 0 12px rgba(239, 68, 68, 0); }
+        }
+        .pulse-danger {
+            animation: pulseDanger 2s infinite;
+        }
+    </style>
+</head>
+<body class="text-slate-800 antialiased selection:bg-coast-200 selection:text-coast-900">
+
+    <!-- الشريط العلوي والترويسة الرئيسية (Header) -->
+    <header class="wave-bg text-white shadow-lg relative overflow-hidden">
+        <!-- زخرفة دوائر مائية شفافة -->
+        <div class="absolute -top-20 -left-20 w-72 h-72 bg-white/10 rounded-full blur-2xl pointer-events-none"></div>
+        <div class="absolute -bottom-24 -right-10 w-80 h-80 bg-teal-300/10 rounded-full blur-2xl pointer-events-none"></div>
+
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-10 relative z-10">
+            <!-- شريط الشعار والمدينة -->
+            <div class="flex flex-wrap items-center justify-between gap-4 border-b border-white/20 pb-4 mb-6">
+                <div class="flex items-center gap-3">
+                    <div class="w-12 h-12 rounded-2xl bg-white/20 backdrop-blur-md flex items-center justify-center text-2xl shadow-inner border border-white/30">
+                        <i class="fa-solid fa-water text-white"></i>
+                    </div>
+                    <div>
+                        <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight">مؤشر الساحل الآمن</h1>
+                        <p class="text-xs sm:text-sm text-coast-100 font-medium">Safe Coast Index • مبادرة الصحة والوقاية الساحلية</p>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-2 bg-white/15 backdrop-blur-md px-4 py-2 rounded-full border border-white/25 text-sm">
+                    <i class="fa-solid fa-location-dot text-teal-200"></i>
+                    <span>البيئة الساحلية (جدة والمناطق الساحلية)</span>
+                </div>
+            </div>
+
+            <!-- رسالة ترحيبية مختصرة -->
+            <div class="max-w-3xl">
+                <h2 class="text-xl sm:text-2xl font-bold mb-2 leading-snug">تنفّس بأمان.. واستمتع بالواجهة البحرية بوعي صحي</h2>
+                <p class="text-coast-100 text-sm sm:text-base leading-relaxed">
+                    منصة رقمية تفاعلية تساعد مرضى الربو، كبار السن، ومرتادي الممشى البحري على تقييم خطورة الحرارة والرطوبة قبل الخروج، والتعرف على الأوقات الآمنة وطرق الإسعاف الأولي.
+                </p>
+            </div>
+        </div>
+    </header>
+
+    <!-- شريط التنقل الرئيسي بين الأقسام الثلاثة (Sticky Navigation) -->
+    <nav class="sticky top-0 z-40 bg-white/95 backdrop-blur-md shadow-sm border-b border-slate-200">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-3 gap-2 py-2.5">
+                <button onclick="switchMainTab('calculator')" id="nav-calculator" class="nav-btn active flex flex-col sm:flex-row items-center justify-center gap-1.5 sm:gap-2.5 py-2.5 px-3 rounded-xl font-bold text-xs sm:text-base transition-all bg-coast-600 text-white shadow-md">
+                    <i class="fa-solid fa-gauge-high text-base sm:text-lg"></i>
+                    <span>مؤشر الساحل الآمن</span>
+                </button>
+                <button onclick="switchMainTab('guide')" id="nav-guide" class="nav-btn flex flex-col sm:flex-row items-center justify-center gap-1.5 sm:gap-2.5 py-2.5 px-3 rounded-xl font-bold text-xs sm:text-base transition-all text-slate-600 hover:bg-slate-100">
+                    <i class="fa-solid fa-cloud-sun text-base sm:text-lg text-teal-600"></i>
+                    <span>دليل الطقس الذكي</span>
+                </button>
+                <button onclick="switchMainTab('firstaid')" id="nav-firstaid" class="nav-btn flex flex-col sm:flex-row items-center justify-center gap-1.5 sm:gap-2.5 py-2.5 px-3 rounded-xl font-bold text-xs sm:text-base transition-all text-slate-600 hover:bg-slate-100">
+                    <i class="fa-solid fa-kit-medical text-base sm:text-lg text-rose-500"></i>
+                    <span>حقيبة الإسعافات الساحلية</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- المحتوى الرئيسي -->
+    <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+
+        <!-- ===================================================================== -->
+        <!-- القسم الأول: تطبيق "مؤشر الساحل الآمن" التفاعلي (الحاسبة الذكية)        -->
+        <!-- ===================================================================== -->
+        <section id="section-calculator" class="tab-content space-y-8">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-r-4 border-coast-600 pr-4">
+                <div>
+                    <h2 class="text-2xl font-extrabold text-slate-900">حاسبة مؤشر الساحل الآمن</h2>
+                    <p class="text-slate-600 text-sm">أدخلي درجة الحرارة ونسبة الرطوبة الحالية لمعرفة مدى أمان الخروج فوراً</p>
+                </div>
+                <!-- أزرار محاكاة سريعة لأجواء جدة -->
+                <div class="flex flex-wrap items-center gap-2 text-xs">
+                    <span class="text-slate-500 font-medium">محاكاة سريعة:</span>
+                    <button onclick="setPreset(27, 45)" class="px-3 py-1.5 rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200 hover:bg-emerald-100 font-bold transition">فجر لطيف</button>
+                    <button onclick="setPreset(34, 72)" class="px-3 py-1.5 rounded-lg bg-amber-50 text-amber-700 border border-amber-200 hover:bg-amber-100 font-bold transition">مساء رطب</button>
+                    <button onclick="setPreset(41, 82)" class="px-3 py-1.5 rounded-lg bg-rose-50 text-rose-700 border border-rose-200 hover:bg-rose-100 font-bold transition">ذروة خانقة</button>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                
+                <!-- بطاقة المدخلات (5 أعمدة على الشاشات الكبيرة) -->
+                <div class="lg:col-span-5 bg-white rounded-3xl shadow-sm border border-slate-200/80 p-6 space-y-6">
+                    <h3 class="text-lg font-bold text-slate-800 flex items-center gap-2 border-b border-slate-100 pb-3">
+                        <i class="fa-solid fa-sliders text-coast-600"></i>
+                        <span>بيانات الطقس والفئة المستهدفة</span>
+                    </h3>
+
+                    <!-- 1. اختيار الفئة -->
+                    <div class="space-y-2.5">
+                        <label class="block text-sm font-bold text-slate-700">1. اختاري الفئة لتخصيص التقييم والنصائح:</label>
+                        <div class="grid grid-cols-2 gap-2.5" id="category-selector">
+                            <button type="button" onclick="selectCategory('asthma')" data-cat="asthma" class="cat-btn active flex items-center gap-2 p-3 rounded-2xl border-2 border-coast-600 bg-coast-50 text-coast-900 font-bold text-sm transition text-right">
+                                <i class="fa-solid fa-lungs text-coast-600 text-lg"></i>
+                                <span>مريض ربو / حساسية</span>
+                            </button>
+                            <button type="button" onclick="selectCategory('sport')" data-cat="sport" class="cat-btn flex items-center gap-2 p-3 rounded-2xl border-2 border-slate-200 bg-white text-slate-600 hover:border-coast-300 font-bold text-sm transition text-right">
+                                <i class="fa-solid fa-person-running text-teal-600 text-lg"></i>
+                                <span>ممارس رياضة بالممشى</span>
+                            </button>
+                            <button type="button" onclick="selectCategory('elderly')" data-cat="elderly" class="cat-btn flex items-center gap-2 p-3 rounded-2xl border-2 border-slate-200 bg-white text-slate-600 hover:border-coast-300 font-bold text-sm transition text-right">
+                                <i class="fa-solid fa-person-cane text-amber-600 text-lg"></i>
+                                <span>كبار السن</span>
+                            </button>
+                            <button type="button" onclick="selectCategory('general')" data-cat="general" class="cat-btn flex items-center gap-2 p-3 rounded-2xl border-2 border-slate-200 bg-white text-slate-600 hover:border-coast-300 font-bold text-sm transition text-right">
+                                <i class="fa-solid fa-users text-indigo-600 text-lg"></i>
+                                <span>تنزه عام / عائلي</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- 2. درجة الحرارة -->
+                    <div class="space-y-3 bg-slate-50 p-4 rounded-2xl border border-slate-100">
+                        <div class="flex items-center justify-between">
+                            <label for="temp-input" class="text-sm font-bold text-slate-700 flex items-center gap-2">
+                                <i class="fa-solid fa-temperature-half text-orange-500 text-lg"></i>
+                                <span>درجة الحرارة (°C)</span>
+                            </label>
+                            <div class="flex items-center gap-1 bg-white px-3 py-1 rounded-xl border border-slate-200 shadow-xs">
+                                <input type="number" id="temp-input" min="20" max="50" value="32" class="w-12 text-center font-extrabold text-lg text-coast-700 focus:outline-none">
+                                <span class="text-slate-400 font-bold text-sm">°C</span>
+                            </div>
+                        </div>
+                        <input type="range" id="temp-slider" min="20" max="50" value="32" class="bg-gradient-to-l from-rose-500 via-amber-400 to-sky-400">
+                        <div class="flex justify-between text-xs text-slate-400 font-medium">
+                            <span>20° معتدل</span>
+                            <span>35° حار</span>
+                            <span>50° شديد الحرارة</span>
+                        </div>
+                    </div>
+
+                    <!-- 3. نسبة الرطوبة -->
+                    <div class="space-y-3 bg-slate-50 p-4 rounded-2xl border border-slate-100">
+                        <div class="flex items-center justify-between">
+                            <label for="humidity-input" class="text-sm font-bold text-slate-700 flex items-center gap-2">
+                                <i class="fa-solid fa-droplet text-teal-600 text-lg"></i>
+                                <span>نسبة الرطوبة النسبية (%)</span>
+                            </label>
+                            <div class="flex items-center gap-1 bg-white px-3 py-1 rounded-xl border border-slate-200 shadow-xs">
+                                <input type="number" id="humidity-input" min="10" max="100" value="65" class="w-12 text-center font-extrabold text-lg text-teal-700 focus:outline-none">
+                                <span class="text-slate-400 font-bold text-sm">%</span>
+                            </div>
+                        </div>
+                        <input type="range" id="humidity-slider" min="10" max="100" value="65" class="humidity-slider bg-gradient-to-l from-teal-700 via-teal-400 to-cyan-200">
+                        <div class="flex justify-between text-xs text-slate-400 font-medium">
+                            <span>10% جاف</span>
+                            <span>55% متوسط</span>
+                            <span>100% مشبع</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- بطاقة النتيجة الديناميكية (7 أعمدة على الشاشات الكبيرة) -->
+                <div class="lg:col-span-7 space-y-5">
+                    <!-- البطاقة الملونة الرئيسية -->
+                    <div id="result-card" class="rounded-3xl p-6 sm:p-8 text-white shadow-xl transition-all duration-500 bg-gradient-to-br from-amber-500 to-orange-600 relative overflow-hidden">
+                        <!-- أيقونة خلفية جمالية -->
+                        <i id="result-bg-icon" class="fa-solid fa-triangle-exclamation absolute -bottom-6 -left-6 text-9xl text-white/15 pointer-events-none transition-all duration-500"></i>
+
+                        <div class="relative z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-white/25 pb-5 mb-5">
+                            <div class="flex items-center gap-4">
+                                <div id="result-icon-box" class="w-16 h-16 rounded-2xl bg-white/20 backdrop-blur-md flex items-center justify-center text-3xl shadow-inner border border-white/30 shrink-0">
+                                    <i id="result-icon" class="fa-solid fa-triangle-exclamation"></i>
+                                </div>
+                                <div>
+                                    <span id="result-badge" class="inline-block px-3 py-0.5 rounded-full bg-white/25 text-xs font-extrabold tracking-wide mb-1">
+                                        المؤشر الأصفر • مستوى حذر
+                                    </span>
+                                    <h3 id="result-title" class="text-2xl sm:text-3xl font-black">متوسط الخطورة (تُطلب الحيطة)</h3>
+                                </div>
+                            </div>
+
+                            <!-- مربع الحرارة المحسوسة -->
+                            <div class="bg-black/20 backdrop-blur-md rounded-2xl px-4 py-3 text-center border border-white/20 shrink-0">
+                                <span class="block text-xs text-white/85 font-medium">الحرارة المحسوسة (Feels Like)</span>
+                                <span id="feels-like-val" class="text-2xl sm:text-3xl font-black">39°C</span>
+                            </div>
+                        </div>
+
+                        <!-- ملخص الحالة الصحية -->
+                        <div class="relative z-10 space-y-4">
+                            <p id="result-summary" class="text-white/95 text-base sm:text-lg font-medium leading-relaxed">
+                                ارتفاع الرطوبة مع الحرارة يزيد من ثقل الهواء، مما قد يسبب إجهاداً تنفسياً لمرضى الربو وتسرعاً في ضربات القلب أثناء المشي السريع.
+                            </p>
+
+                            <!-- شريط مقياس الخطورة البصري -->
+                            <div class="bg-black/20 p-3.5 rounded-2xl border border-white/15">
+                                <div class="flex justify-between text-xs font-bold mb-1.5 text-white/90">
+                                    <span>آمن (أخضر)</span>
+                                    <span>حذر (أصفر)</span>
+                                    <span>خطر عالٍ (أحمر)</span>
+                                </div>
+                                <div class="w-full h-3 bg-white/25 rounded-full overflow-hidden p-0.5">
+                                    <div id="risk-meter-bar" class="h-full bg-white rounded-full transition-all duration-500" style="width: 60%;"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- بطاقة النصائح الوقائية الفورية المخصصة -->
+                    <div class="bg-white rounded-3xl p-6 shadow-sm border border-slate-200/80">
+                        <div class="flex items-center justify-between mb-4">
+                            <h4 class="text-lg font-extrabold text-slate-800 flex items-center gap-2">
+                                <i class="fa-solid fa-shield-heart text-teal-600 text-xl"></i>
+                                <span>التوصيات الوقائية الفورية (<span id="selected-cat-label" class="text-coast-700">لمرضى الربو</span>)</span>
+                            </h4>
+                            <span class="text-xs bg-slate-100 text-slate-600 px-3 py-1 rounded-full font-bold">تحديث فوري</span>
+                        </div>
+
+                        <ul id="advice-list" class="space-y-3">
+                            <!-- يتم تعبئتها ديناميكياً عبر الجافاسكربت -->
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- القسم الثاني: دليل "الطقس الذكي والصحي" (إنفوجرافيك تفاعلي)            -->
+        <!-- ===================================================================== -->
+        <section id="section-guide" class="tab-content hidden space-y-8">
+            <div class="border-r-4 border-teal-600 pr-4">
+                <
